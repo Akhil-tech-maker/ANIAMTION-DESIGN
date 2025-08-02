@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account Form</title>
+    <link rel="stylesheet" href="sign.css">
+
+</head>
+<body>
+    
+    <div class="form-container">
+        <h2 class="form-title" id="formTitle">Create Account</h2>
+        
+        <form id="signupForm">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    class="input-field" 
+                    placeholder="create username" 
+                    id="username"
+                    required
+                >
+            </div>
+            
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    class="input-field" 
+                    placeholder="create password" 
+                    id="password"
+                    required
+                >
+            </div>
+            
+            <button type="submit" class="create-btn" id="submitBtn">Create Account</button>
+        </form>
+        
+        <p class="switch-text">
+            <span id="switchText">Already have an account?</span>
+            <a href="#" class="switch-link" onclick="toggleForm()" id="switchLink">Sign In</a>
+        </p>
+    </div>
+
+    <script>
+        let isSignUpMode = true;
+
+        function toggleForm() {
+            const formTitle = document.getElementById('formTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            const switchText = document.getElementById('switchText');
+            const switchLink = document.getElementById('switchLink');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            
+            if (isSignUpMode) {
+                // Switch to Sign In mode
+                formTitle.textContent = 'Sign In';
+                submitBtn.textContent = 'Sign In';
+                switchText.textContent = "Don't have an account?";
+                switchLink.textContent = 'Create Account';
+                usernameInput.placeholder = 'enter username';
+                passwordInput.placeholder = 'enter password';
+                isSignUpMode = false;
+            } else {
+                // Switch to Sign Up mode
+                formTitle.textContent = 'Create Account';
+                submitBtn.textContent = 'Create Account';
+                switchText.textContent = 'Already have an account?';
+                switchLink.textContent = 'Sign In';
+                usernameInput.placeholder = 'create username';
+                passwordInput.placeholder = 'create password';
+                isSignUpMode = true;
+            }
+            
+            // Clear form fields
+            usernameInput.value = '';
+            passwordInput.value = '';
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                if (isSignUpMode) {
+                    alert('Account creation attempted!\nUsername: ' + username);
+                } else {
+                    alert('Sign in attempted!\nUsername: ' + username);
+                }
+                // Here you would typically send the data to a server
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Add subtle focus effects
+        const inputs = document.querySelectorAll('.input-field');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+
+
+            });
+        });
+
+
+        
+    </script>
+
+
+    
+
+        <script id="three" src="three.r134.min.js"></script>
+       <script src="vanta.birds.min.js" id="vanta"></script>
+<script>
+VANTA.BIRDS({
+  el: "#your-element-selector",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color1: 0xca1b1b,
+  color2: 0x118aa2
+})
+</script>
+
+
+
+
+
+
+</body>
+</html>
